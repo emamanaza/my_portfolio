@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emama Jahan Naza — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1c1a;
+      --ink-secondary: #4e4943;
+      --ink-muted: #767068;
+      --accent: #968678;
+      --border: #e2dcd3;
+      --bg: #faf9f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ece8e1;
+      color: var(--ink);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 28px 16px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #faf9f7;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: #c7beb2;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 44px 48px;
+      box-shadow: 0 18px 48px rgba(30, 28, 26, 0.08);
+    }
+    header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .role {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .contact {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+    .contact a { color: var(--ink); text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+    section { margin-bottom: 18px; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    p.summary { color: var(--ink-secondary); font-size: 12px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 24px;
+    }
+    .skill-cat { font-size: 11.8px; color: var(--ink-secondary); margin-bottom: 4px; }
+    .skill-cat strong { color: var(--ink); }
+    .entry { margin-bottom: 11px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-title { font-weight: 600; font-size: 12.6px; color: var(--ink); }
+    .entry-meta { font-size: 11px; color: var(--ink-muted); }
+    .entry-sub { font-size: 11.6px; color: var(--accent); margin-bottom: 2px; font-weight: 500; }
+    .entry ul { padding-left: 16px; margin-top: 2px; color: var(--ink-secondary); font-size: 11.7px; }
+    .entry li { margin-bottom: 2px; }
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .edu-row:last-child { margin-bottom: 0; }
+    @media print {
+      @page { size: A4; margin: 0.35in 0.42in; }
+      body { background: #fff; padding: 0; font-size: 11px; line-height: 1.4; }
+      .toolbar { display: none; }
+      .page { border: none; box-shadow: none; padding: 0; max-width: none; }
+      header { flex-wrap: nowrap; padding-bottom: 11px; margin-bottom: 13px; }
+      h1 { font-size: 26px; }
+      .contact { text-align: right; font-size: 10.2px; line-height: 1.45; white-space: nowrap; }
+      section { margin-bottom: 12px; }
+      h2 { font-size: 14px; margin-bottom: 7px; padding-bottom: 3px; }
+      .entry { margin-bottom: 8px; }
+      .entry ul { font-size: 10.5px; }
+      .edu-row { margin-bottom: 5px; }
+      p.summary, .skill-cat { font-size: 10.6px; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 26px 22px; }
+      .contact { text-align: left; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../index.html" class="btn btn-outline">&larr; Back to Portfolio</a>
+    <button type="button" class="btn" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <article class="page">
+    <header>
+      <div>
+        <h1>Emama Jahan Naza</h1>
+        <div class="role">Software Developer &middot; B.Sc. in CSE</div>
+      </div>
+      <div class="contact">
+        Khulna, Bangladesh &middot; +880 1710-031316<br />
+        <a href="mailto:emamanaza2006@gmail.com">emamanaza2006@gmail.com</a> &middot;
+        <a href="mailto:emamanaza@gmail.com">emamanaza@gmail.com</a><br />
+        <a href="https://github.com/emamanaza">github.com/emamanaza</a> &middot;
+        <a href="https://www.linkedin.com/in/emamanaza/">linkedin.com/in/emamanaza</a> &middot;
+        <a href="https://www.hackerrank.com/profile/emamanaza2006">hackerrank.com/emamanaza2006</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="summary">
+        Detail-oriented Computer Science &amp; Engineering undergraduate at North Western University (expected 2028) with a strong foundation in Java (OOP), C/C++, data structures, algorithms, relational &amp; NoSQL databases, and modern full-stack web technologies. Experienced in collaborative team platforms and hands-on IoT hardware prototyping.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="grid-2">
+        <div class="skill-cat"><strong>Expertise:</strong> Java (OOP), C, C++, HTML5, CSS3, Bootstrap 5, Data Structures &amp; Algorithms</div>
+        <div class="skill-cat"><strong>Comfortable:</strong> JavaScript (ES6+), React.js, Next.js, Tailwind CSS, SQL, MySQL, PostgreSQL, Database Design</div>
+        <div class="skill-cat"><strong>Familiar:</strong> TypeScript, Python, MongoDB, Framer Motion, Android &amp; Kotlin, ESP8266 IoT Hardware</div>
+        <div class="skill-cat"><strong>Tools:</strong> Git, GitHub, VS Code, IntelliJ IDEA, Android Studio, Vercel, Postman, Arduino IDE, Figma</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects &amp; Collaborative Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Weather Cloud — Automatic IoT Weather Station</span>
+          <span class="entry-meta">weather-cloud-seven.vercel.app</span>
+        </div>
+        <div class="entry-sub">Hardware Section Contributor (Team Project) &middot; ESP8266, C/C++, DHT Sensor, I2C LCD</div>
+        <ul>
+          <li>Designed and wired the ESP8266 sensor node, battery power pack, switch control, and 16&times;2 I2C LCD display for live local readouts.</li>
+          <li>Calibrated temperature, humidity, and pressure readings integrated with a live dashboard providing 6-hour trend forecasts.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Skillora — Peer Skill &amp; Knowledge Exchange Platform</span>
+          <span class="entry-meta">skillora-client.vercel.app</span>
+        </div>
+        <div class="entry-sub">Collaborative Developer (Team Project) &middot; React/Next.js, Tailwind CSS, Node.js, MongoDB</div>
+        <ul>
+          <li>Contributed across client and server repositories to build a credit-based peer-learning platform supporting skill discovery and matching.</li>
+          <li>Collaborated on responsive UI workflows and Git-based peer reviews prior to Vercel deployment.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Fluenty — Bilingual IELTS Prep for Bangla Speakers</span>
+          <span class="entry-meta">fluenty-client.vercel.app</span>
+        </div>
+        <div class="entry-sub">Collaborative Developer (Team Project) &middot; Next.js, TypeScript/JS, Tailwind CSS, MongoDB</div>
+        <ul>
+          <li>Supported bilingual English/Bangla UX flows diagnosing IELTS Reading, Listening, Writing, and Grammar mistakes with passage citations.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Digital Attendance Tracker (QR Authentication)</span>
+          <span class="entry-meta">github.com/emamanaza/digital_attendance_tracker</span>
+        </div>
+        <div class="entry-sub">Personal Project &middot; Java, OOP, Live QR Scanner</div>
+        <ul>
+          <li>Built a Java desktop application with live webcam QR scanning, duplicate check-in detection, manual entry fallback, and activity logs.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">TheCocktailDB — Cocktail Recipe Explorer</span>
+          <span class="entry-meta">thecocktaildb-hazel.vercel.app</span>
+        </div>
+        <div class="entry-sub">Personal Project &middot; JavaScript, REST API, HTML/CSS, Vercel</div>
+        <ul>
+          <li>Developed a responsive recipe discovery web app with instant search, structured ingredient parsing, and graceful empty states.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div>
+          <div class="entry-title">B.Sc. in Computer Science &amp; Engineering (CSE)</div>
+          <div style="font-size:11.6px; color:var(--ink-secondary);">North Western University, Khulna</div>
+        </div>
+        <div class="entry-meta">Expected Graduation: 2028</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="entry-title">Higher Secondary Certificate (HSC) — Science</div>
+          <div style="font-size:11.6px; color:var(--ink-secondary);">Govt. Pioneer Girls&rsquo; College, Khulna</div>
+        </div>
+        <div class="entry-meta">GPA 5.00 / 5.00</div>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="entry-title">Secondary School Certificate (SSC) — Science</div>
+          <div style="font-size:11.6px; color:var(--ink-secondary);">Khulna Collegiate Girls&rsquo; School &amp; KCC Women&rsquo;s College</div>
+        </div>
+        <div class="entry-meta">GPA 5.00 / 5.00</div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:0;">
+      <h2>Interests &amp; Strengths</h2>
+      <p class="summary">
+        Problem solving &amp; competitive coding (HackerRank) &middot; Full-stack web architecture &middot; Database modeling &middot; Clean, minimalist UI design &middot; Embedded IoT systems &middot; Collaborative team engineering
+      </p>
+    </section>
+  </article>
+</body>
+</html>
